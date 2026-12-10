@@ -10,33 +10,89 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PoliticaDePrivacidadeRouteImport } from './routes/politica-de-privacidade'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as ConteudoJuridicoIndexRouteImport } from './routes/conteudo-juridico.index'
+import { Route as ConteudoJuridicoSlugRouteImport } from './routes/conteudo-juridico.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PoliticaDePrivacidadeRoute = PoliticaDePrivacidadeRouteImport.update({
+  id: '/politica-de-privacidade',
+  path: '/politica-de-privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConteudoJuridicoIndexRoute = ConteudoJuridicoIndexRouteImport.update({
+  id: '/conteudo-juridico/',
+  path: '/conteudo-juridico/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConteudoJuridicoSlugRoute = ConteudoJuridicoSlugRouteImport.update({
+  id: '/conteudo-juridico/$slug',
+  path: '/conteudo-juridico/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/conteudo-juridico/$slug': typeof ConteudoJuridicoSlugRoute
+  '/conteudo-juridico/': typeof ConteudoJuridicoIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/conteudo-juridico/$slug': typeof ConteudoJuridicoSlugRoute
+  '/conteudo-juridico': typeof ConteudoJuridicoIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/conteudo-juridico/$slug': typeof ConteudoJuridicoSlugRoute
+  '/conteudo-juridico/': typeof ConteudoJuridicoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/politica-de-privacidade'
+    | '/sitemap.xml'
+    | '/conteudo-juridico/$slug'
+    | '/conteudo-juridico/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/politica-de-privacidade'
+    | '/sitemap.xml'
+    | '/conteudo-juridico/$slug'
+    | '/conteudo-juridico'
+  id:
+    | '__root__'
+    | '/'
+    | '/politica-de-privacidade'
+    | '/sitemap.xml'
+    | '/conteudo-juridico/$slug'
+    | '/conteudo-juridico/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PoliticaDePrivacidadeRoute: typeof PoliticaDePrivacidadeRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ConteudoJuridicoSlugRoute: typeof ConteudoJuridicoSlugRoute
+  ConteudoJuridicoIndexRoute: typeof ConteudoJuridicoIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +104,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/politica-de-privacidade': {
+      id: '/politica-de-privacidade'
+      path: '/politica-de-privacidade'
+      fullPath: '/politica-de-privacidade'
+      preLoaderRoute: typeof PoliticaDePrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conteudo-juridico/': {
+      id: '/conteudo-juridico/'
+      path: '/conteudo-juridico'
+      fullPath: '/conteudo-juridico/'
+      preLoaderRoute: typeof ConteudoJuridicoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conteudo-juridico/$slug': {
+      id: '/conteudo-juridico/$slug'
+      path: '/conteudo-juridico/$slug'
+      fullPath: '/conteudo-juridico/$slug'
+      preLoaderRoute: typeof ConteudoJuridicoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PoliticaDePrivacidadeRoute: PoliticaDePrivacidadeRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ConteudoJuridicoSlugRoute: ConteudoJuridicoSlugRoute,
+  ConteudoJuridicoIndexRoute: ConteudoJuridicoIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

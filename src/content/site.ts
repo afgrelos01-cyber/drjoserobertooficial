@@ -1,0 +1,35 @@
+// Single source for the office's real data. Never add facts the lawyer has not provided.
+const whatsappMessage =
+  "Olá, Dr. José Roberto. Gostaria de obter informações sobre atendimento jurídico.";
+const mapsQuery = encodeURIComponent(
+  "Rua Manuel de Oliveira, 269 - Vila Mogilar, Mogi das Cruzes - SP",
+);
+
+export const site = {
+  name: "José Roberto Rodrigues Jr.",
+  practice: "Advocacia Criminal",
+  oab: "OAB/SP 416.380",
+  phoneDisplay: "+55 11 94084-4899",
+  phoneE164: "+5511940844899",
+  whatsappUrl: `https://wa.me/5511940844899?text=${encodeURIComponent(whatsappMessage)}`,
+  instagramUrl: "https://www.instagram.com/roberto_rodrigues.adv/",
+  instagramHandle: "@roberto_rodrigues.adv",
+  addressLines: [
+    "Rua Manuel de Oliveira, 269",
+    "Torre 2 — Sala 417",
+    "Patteo Mogilar",
+    "Vila Mogilar",
+    "Mogi das Cruzes — SP",
+  ],
+  mapsUrl: `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`,
+  mapsEmbedUrl: `https://www.google.com/maps?q=${mapsQuery}&z=16&hl=pt-BR&output=embed`,
+} as const;
+
+export const navItems = [
+  { label: "Início", to: "/" },
+  { label: "Atuação", to: "/", hash: "atuacao" },
+  { label: "Sobre", to: "/", hash: "sobre" },
+  { label: "Conteúdo Jurídico", to: "/conteudo-juridico" },
+  { label: "Localização", to: "/", hash: "localizacao" },
+  { label: "Contato", to: "/", hash: "contato" },
+] as const;

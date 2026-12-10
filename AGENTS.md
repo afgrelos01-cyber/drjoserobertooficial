@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Office facts (name, OAB, address, phone, links, menu) live only in `src/content/site.ts`; components import from it. Why: one place to correct real-world data.
+- Articles are typed entries in `src/content/articles.ts`; sections render cards only when the list is non-empty. Why: no empty or invented content. Move articles to the database once they are published regularly.
+- Header, footer and the WhatsApp button wrap `<Outlet />` in `src/routes/__root.tsx`; canonical URL, og:url and LegalService JSON-LD are built there from the root loader's origin. Why: no hardcoded domain.
+- Colors and fonts come from tokens in `src/styles.css` (single dark theme); shared class strings are in `src/components/site/styles.ts`. Why: consistent identity.
+- Scroll entrances use `Reveal`; every animation must be disabled under `prefers-reduced-motion` in `src/styles.css`.
+- Photos are WebP pointers in `src/assets/*.asset.json`; the favicon is `public/favicon.svg`.

@@ -3,6 +3,7 @@ import {
   Outlet,
   Link,
   createRootRouteWithContext,
+  useLocation,
   useRouter,
   HeadContent,
   Scripts,
@@ -12,22 +13,31 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { getRequestOrigin } from "../lib/origin.functions";
+import { site } from "../content/site";
+import { SiteHeader } from "../components/site/SiteHeader";
+import { SiteFooter } from "../components/site/SiteFooter";
+import { WhatsAppFloat } from "../components/site/WhatsAppFloat";
+import { buttonGold, buttonOutline } from "../components/site/styles";
+
+const siteTitle = "José Roberto Rodrigues Jr. | Advocacia Criminal em Mogi das Cruzes";
+const siteDescription =
+  "Advocacia criminal em Mogi das Cruzes. José Roberto Rodrigues Jr., OAB/SP 416.380, com atendimento em todo o Brasil.";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-[80vh] items-center justify-center px-5 pt-24">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+        <p className="font-serif text-7xl text-primary">404</p>
+        <h1 className="mt-4 text-3xl uppercase tracking-[0.08em] text-foreground">
+          Página não encontrada
+        </h1>
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          O endereço acessado não existe ou foi alterado.
         </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
+        <div className="mt-8">
+          <Link to="/" className={buttonGold}>
+            Voltar ao início
           </Link>
         </div>
       </div>
@@ -43,29 +53,26 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-screen items-center justify-center bg-background px-5">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          This page didn't load
+        <h1 className="text-3xl uppercase tracking-[0.08em] text-foreground">
+          Não foi possível carregar a página
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          Ocorreu um erro inesperado. Tente novamente ou volte ao início.
         </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
           <button
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className={buttonGold}
           >
-            Try again
+            Tentar novamente
           </button>
-          <a
-            href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
-          >
-            Go home
+          <a href="/" className={buttonOutline}>
+            Voltar ao início
           </a>
         </div>
       </div>
@@ -74,30 +81,77 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
-    ],
-    links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
-    ],
-  }),
+  // The site origin feeds canonical URLs, og:url and structured data; resolved once per visit.
+  loader: async () => ({ origin: await getRequestOrigin().catch(() => undefined) }),
+  staleTime: Infinity,
+  head: ({ loaderData, matches }) => {
+    const origin = loaderData?.origin;
+    const pathname = matches[matches.length - 1]?.pathname ?? "/";
+    const path = pathname === "/" ? "/" : pathname.replace(/\/$/, "");
+    const url = origin ? `${origin}${path}` : undefined;
+
+    return {
+      // Each content route sets its own title and description. Never add og:image here.
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "theme-color", content: "#07131D" },
+        { title: siteTitle },
+        { name: "description", content: siteDescription },
+        { name: "author", content: site.name },
+        { property: "og:site_name", content: `${site.name} — ${site.practice}` },
+        { property: "og:locale", content: "pt_BR" },
+        { property: "og:title", content: siteTitle },
+        { property: "og:description", content: siteDescription },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+        ...(url ? [{ property: "og:url", content: url }] : []),
+      ],
+      links: [
+        { rel: "stylesheet", href: appCss },
+        { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;500;600;700&display=swap",
+        },
+        ...(url ? [{ rel: "canonical", href: url }] : []),
+      ],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "LegalService",
+            name: `${site.name} — ${site.practice}`,
+            description: siteDescription,
+            ...(origin ? { url: `${origin}/`, "@id": `${origin}/#escritorio` } : {}),
+            telephone: site.phoneE164,
+            address: {
+              "@type": "PostalAddress",
+              streetAddress: "Rua Manuel de Oliveira, 269, Torre 2, Sala 417, Patteo Mogilar",
+              addressLocality: "Mogi das Cruzes",
+              addressRegion: "SP",
+              addressCountry: "BR",
+            },
+            areaServed: [
+              { "@type": "City", name: "Mogi das Cruzes" },
+              { "@type": "Country", name: "Brasil" },
+            ],
+            knowsAbout: ["Direito Criminal", "Defesa criminal", "Prisão em flagrante", "Lavagem de dinheiro"],
+            sameAs: [site.instagramUrl],
+            founder: {
+              "@type": "Person",
+              name: site.name,
+              jobTitle: "Advogado",
+              identifier: site.oab,
+            },
+          }),
+        },
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -106,7 +160,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
         <HeadContent />
       </head>
@@ -120,11 +174,23 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useLocation({ select: (location) => location.pathname });
 
   return (
     <QueryClientProvider client={queryClient}>
+      <a
+        href="#conteudo-principal"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-sm focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:text-primary-foreground"
+      >
+        Ir para o conteúdo
+      </a>
+      <SiteHeader />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <main id="conteudo-principal" key={pathname} className="page-enter">
+        <Outlet />
+      </main>
+      <SiteFooter />
+      <WhatsAppFloat />
     </QueryClientProvider>
   );
 }
