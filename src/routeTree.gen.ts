@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PoliticaDePrivacidadeRouteImport } from './routes/politica-de-privacidade'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as AreasDeAtuacaoSlugRouteImport } from './routes/areas-de-atuacao.$slug'
 import { Route as ConteudoJuridicoIndexRouteImport } from './routes/conteudo-juridico.index'
 import { Route as ConteudoJuridicoSlugRouteImport } from './routes/conteudo-juridico.$slug'
 
@@ -30,6 +31,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AreasDeAtuacaoSlugRoute = AreasDeAtuacaoSlugRouteImport.update({
+  id: '/areas-de-atuacao/$slug',
+  path: '/areas-de-atuacao/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ConteudoJuridicoIndexRoute = ConteudoJuridicoIndexRouteImport.update({
   id: '/conteudo-juridico/',
   path: '/conteudo-juridico/',
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/areas-de-atuacao/$slug': typeof AreasDeAtuacaoSlugRoute
   '/conteudo-juridico/$slug': typeof ConteudoJuridicoSlugRoute
   '/conteudo-juridico/': typeof ConteudoJuridicoIndexRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/areas-de-atuacao/$slug': typeof AreasDeAtuacaoSlugRoute
   '/conteudo-juridico/$slug': typeof ConteudoJuridicoSlugRoute
   '/conteudo-juridico': typeof ConteudoJuridicoIndexRoute
 }
@@ -60,6 +68,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/areas-de-atuacao/$slug': typeof AreasDeAtuacaoSlugRoute
   '/conteudo-juridico/$slug': typeof ConteudoJuridicoSlugRoute
   '/conteudo-juridico/': typeof ConteudoJuridicoIndexRoute
 }
@@ -69,6 +78,7 @@ export interface FileRouteTypes {
     | '/'
     | '/politica-de-privacidade'
     | '/sitemap.xml'
+    | '/areas-de-atuacao/$slug'
     | '/conteudo-juridico/$slug'
     | '/conteudo-juridico/'
   fileRoutesByTo: FileRoutesByTo
@@ -76,6 +86,7 @@ export interface FileRouteTypes {
     | '/'
     | '/politica-de-privacidade'
     | '/sitemap.xml'
+    | '/areas-de-atuacao/$slug'
     | '/conteudo-juridico/$slug'
     | '/conteudo-juridico'
   id:
@@ -83,6 +94,7 @@ export interface FileRouteTypes {
     | '/'
     | '/politica-de-privacidade'
     | '/sitemap.xml'
+    | '/areas-de-atuacao/$slug'
     | '/conteudo-juridico/$slug'
     | '/conteudo-juridico/'
   fileRoutesById: FileRoutesById
@@ -91,6 +103,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PoliticaDePrivacidadeRoute: typeof PoliticaDePrivacidadeRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  AreasDeAtuacaoSlugRoute: typeof AreasDeAtuacaoSlugRoute
   ConteudoJuridicoSlugRoute: typeof ConteudoJuridicoSlugRoute
   ConteudoJuridicoIndexRoute: typeof ConteudoJuridicoIndexRoute
 }
@@ -118,6 +131,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/areas-de-atuacao/$slug': {
+      id: '/areas-de-atuacao/$slug'
+      path: '/areas-de-atuacao/$slug'
+      fullPath: '/areas-de-atuacao/$slug'
+      preLoaderRoute: typeof AreasDeAtuacaoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/conteudo-juridico/': {
       id: '/conteudo-juridico/'
       path: '/conteudo-juridico'
@@ -139,6 +159,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PoliticaDePrivacidadeRoute: PoliticaDePrivacidadeRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  AreasDeAtuacaoSlugRoute: AreasDeAtuacaoSlugRoute,
   ConteudoJuridicoSlugRoute: ConteudoJuridicoSlugRoute,
   ConteudoJuridicoIndexRoute: ConteudoJuridicoIndexRoute,
 }

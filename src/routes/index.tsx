@@ -1,11 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Gavel, IdCard, Landmark, MapPin, Scale } from "lucide-react";
+import { ArrowRight, IdCard, MapPin } from "lucide-react";
 
 import portrait from "@/assets/jose-roberto-retrato.webp.asset.json";
 import portraitSmall from "@/assets/jose-roberto-retrato-720.webp.asset.json";
 import speaking from "@/assets/jose-roberto-microfone.webp.asset.json";
 import shareImage from "@/assets/jose-roberto-compartilhamento.jpg.asset.json";
+import { AreaCard, AttendanceSteps } from "@/components/site/Areas";
 import { ArticleCard, ArticleTopics } from "@/components/site/Articles";
+import { Faq } from "@/components/site/Faq";
 import { InstagramIcon, WhatsAppIcon } from "@/components/site/icons";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
@@ -16,14 +18,15 @@ import {
   externalLink,
   eyebrow,
 } from "@/components/site/styles";
+import { areas } from "@/content/areas";
 import { articles } from "@/content/articles";
 import { site } from "@/content/site";
 import { originFromMatches } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const title = "Advogado Criminal em Mogi das Cruzes | José Roberto Rodrigues Jr.";
+const title = "Advogado em Mogi das Cruzes | José Roberto Rodrigues Jr.";
 const description =
-  "Advocacia criminal em Mogi das Cruzes. José Roberto Rodrigues Jr. (OAB/SP 416.380): defesa criminal, prisão em flagrante e lavagem de dinheiro.";
+  "Advocacia em Mogi das Cruzes. José Roberto Rodrigues Jr. (OAB/SP 416.380): Direito Penal, Direito Criminal, Direito Civil e crimes financeiros.";
 
 export const Route = createFileRoute("/")({
   head: ({ matches }) => {
@@ -50,40 +53,6 @@ export const Route = createFileRoute("/")({
   },
   component: Index,
 });
-
-const areas = [
-  {
-    icon: Scale,
-    title: "Defesa Criminal",
-    text: "Atuação na defesa dos direitos e garantias fundamentais em procedimentos e processos criminais.",
-  },
-  {
-    icon: Gavel,
-    title: "Prisão em Flagrante",
-    text: "Atuação jurídica em situações de prisão em flagrante, observando as particularidades de cada caso.",
-  },
-  {
-    icon: Landmark,
-    title: "Lavagem de Dinheiro",
-    text: "Atuação jurídica em procedimentos e investigações relacionados a crimes financeiros e lavagem de dinheiro.",
-  },
-];
-
-const steps = [
-  { title: "Primeiro contato", text: "O interessado entra em contato pelos canais oficiais." },
-  {
-    title: "Compreensão da situação",
-    text: "As informações iniciais são apresentadas para compreensão da demanda.",
-  },
-  {
-    title: "Análise jurídica",
-    text: "O advogado avalia as particularidades e os aspectos jurídicos do caso.",
-  },
-  {
-    title: "Orientação profissional",
-    text: "São apresentadas as orientações jurídicas pertinentes à situação analisada.",
-  },
-];
 
 const section = "py-16 sm:py-20 lg:py-24";
 
@@ -152,7 +121,8 @@ function Index() {
               style={{ animationDelay: "360ms" }}
             >
               <MapPin className="mt-1 size-4 shrink-0 text-primary" strokeWidth={1.5} />
-              Atuação em Direito Criminal, com atendimento em Mogi das Cruzes e em todo o Brasil.
+              Atuação nas áreas penal, criminal, civil e em crimes financeiros, com atendimento em Mogi
+              das Cruzes e em todo o Brasil.
             </p>
             <div
               className="hero-rise mt-9 flex flex-col gap-3 sm:flex-row"
@@ -170,34 +140,17 @@ function Index() {
         </div>
       </section>
 
-      {/* Atuação */}
+      {/* Áreas de atuação */}
       <section id="atuacao" className={cn(section, "border-y border-border bg-surface-deep")}>
         <div className={container}>
           <SectionHeading
-            title="Atuação Jurídica"
-            subtitle="Conhecimento técnico, análise jurídica e atuação responsável na defesa criminal."
+            title="Áreas de Atuação"
+            subtitle="Conhecimento técnico, análise jurídica e atuação responsável em cada área."
           />
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {areas.map((area, index) => (
-              <Reveal key={area.title} delay={index * 110} className="h-full">
-                <article className="group flex h-full flex-col border border-border bg-card p-7 transition-colors duration-500 hover:border-gold-line sm:p-8">
-                  <div className="flex items-start justify-between">
-                    <area.icon className="size-9 text-primary" strokeWidth={1.1} />
-                    <span className="font-serif text-3xl leading-none text-primary/45">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <h3 className="mt-8 text-2xl uppercase tracking-[0.06em] text-foreground">
-                    {area.title}
-                  </h3>
-                  <span
-                    aria-hidden="true"
-                    className="mt-4 block h-px w-10 bg-gold-line transition-all duration-500 group-hover:w-16 group-hover:bg-primary"
-                  />
-                  <p className="mt-5 text-[0.95rem] leading-relaxed text-muted-foreground">
-                    {area.text}
-                  </p>
-                </article>
+              <Reveal key={area.slug} delay={index * 110} className="h-full">
+                <AreaCard area={area} number={index + 1} />
               </Reveal>
             ))}
           </div>
@@ -261,35 +214,71 @@ function Index() {
         </div>
       </section>
 
-      {/* Atendimento */}
+      {/* Destaque */}
       <section className={cn(section, "border-y border-border bg-surface-deep")}>
+        <div className={cn(container, "grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-20")}>
+          <Reveal>
+            <p className={cn(eyebrow, "flex items-center gap-4")}>
+              <span aria-hidden="true" className="h-px w-10 bg-gold-line" />
+              Penal · Criminal · Civil · Crimes financeiros
+            </p>
+            <h2 className="mt-5 text-balance text-[2.1rem] uppercase leading-[1.08] tracking-[0.05em] text-foreground sm:text-5xl">
+              Uma atuação jurídica <span className="text-primary">abrangente</span>
+            </h2>
+            <span aria-hidden="true" className="mt-7 block h-px w-16 bg-primary" />
+            <p className="mt-7 font-serif text-[1.35rem] leading-relaxed text-silver sm:text-2xl">
+              A atuação jurídica exige conhecimento, responsabilidade e atenção às particularidades
+              de cada demanda. José Roberto Rodrigues Jr. apresenta atendimento nas áreas penal,
+              criminal, civil e em questões relacionadas a crimes financeiros, buscando oferecer
+              orientação jurídica adequada às necessidades de cada situação.
+            </p>
+            <ul className="mt-9 grid border-t border-border sm:grid-cols-2 sm:gap-x-10">
+              {areas.map((area) => (
+                <li key={area.slug}>
+                  <Link
+                    to="/areas-de-atuacao/$slug"
+                    params={{ slug: area.slug }}
+                    className="group flex items-center justify-between gap-4 border-b border-border py-4 text-[0.72rem] font-bold uppercase tracking-[0.2em] text-foreground transition-colors hover:text-primary"
+                  >
+                    {area.title}
+                    <ArrowRight
+                      className="size-4 shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
+                      strokeWidth={1.5}
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={120} className="relative mx-auto w-full max-w-md lg:max-w-none">
+            <span
+              aria-hidden="true"
+              className="absolute -right-3 -top-3 hidden h-full w-full border border-gold-line sm:block"
+            />
+            <div className="relative aspect-[4/5] overflow-hidden border border-gold-line shadow-soft">
+              <img
+                src={speaking.url}
+                alt="José Roberto Rodrigues Jr., advogado, falando ao microfone em ambiente profissional"
+                width={900}
+                height={990}
+                loading="lazy"
+                className="size-full object-cover object-[45%_20%]"
+              />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Atendimento */}
+      <section className={section}>
         <div className={container}>
           <SectionHeading title="Como funciona o atendimento" />
-          <ol className="mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step, index) => (
-              <li key={step.title}>
-                <Reveal
-                  delay={index * 100}
-                  className="flex gap-5 border-t border-gold-line pt-6 lg:block"
-                >
-                  <span className="font-serif text-5xl leading-none text-primary">{index + 1}</span>
-                  <div>
-                    <h3 className="text-[1.45rem] leading-tight text-foreground lg:mt-5">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2.5 text-[0.95rem] leading-relaxed text-muted-foreground">
-                      {step.text}
-                    </p>
-                  </div>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
+          <AttendanceSteps />
         </div>
       </section>
 
       {/* Conteúdo jurídico */}
-      <section id="conteudo" className={section}>
+      <section id="conteudo" className={cn(section, "border-y border-border bg-surface-deep")}>
         <div className={container}>
           <SectionHeading
             title="Informação Jurídica"
@@ -318,7 +307,7 @@ function Index() {
       </section>
 
       {/* Localização */}
-      <section id="localizacao" className={cn(section, "border-y border-border bg-surface-deep")}>
+      <section id="localizacao" className={section}>
         <div className={cn(container, "grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16")}>
           <Reveal>
             <p className={cn(eyebrow, "flex items-center gap-4")}>
@@ -353,6 +342,17 @@ function Index() {
               className="size-full border-0"
             />
           </Reveal>
+        </div>
+      </section>
+
+      {/* Dúvidas frequentes */}
+      <section id="duvidas" className={cn(section, "border-y border-border bg-surface-deep")}>
+        <div className={container}>
+          <SectionHeading
+            title="Dúvidas Frequentes"
+            subtitle="Informações gerais sobre as áreas de atuação e o atendimento jurídico."
+          />
+          <Faq />
         </div>
       </section>
 

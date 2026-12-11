@@ -27,7 +27,7 @@ export const site = {
 
 export const navItems = [
   { label: "Início", to: "/" },
-  { label: "Atuação", to: "/", hash: "atuacao" },
+  { label: "Áreas de Atuação", to: "/", hash: "atuacao", areas: true },
   { label: "Sobre", to: "/", hash: "sobre" },
   { label: "Conteúdo Jurídico", to: "/conteudo-juridico" },
   { label: "Localização", to: "/", hash: "localizacao" },

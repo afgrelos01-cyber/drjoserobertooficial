@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { areas } from "@/content/areas";
 import { articles } from "@/content/articles";
 
 export const Route = createFileRoute("/sitemap.xml")({
@@ -8,6 +9,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const origin = new URL(request.url).origin;
         const paths = [
           "/",
+          ...areas.map((area) => `/areas-de-atuacao/${area.slug}`),
           "/conteudo-juridico",
           "/politica-de-privacidade",
           ...articles.map((article) => `/conteudo-juridico/${article.slug}`),

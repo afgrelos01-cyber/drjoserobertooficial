@@ -37,3 +37,4 @@ use the editor.
 - Colors and fonts come from tokens in `src/styles.css` (single dark theme); shared class strings are in `src/components/site/styles.ts`. Why: consistent identity.
 - Scroll entrances use `Reveal`; every animation must be disabled under `prefers-reduced-motion` in `src/styles.css`.
 - Photos are WebP pointers in `src/assets/*.asset.json`; the favicon is `public/favicon.svg`.
+- Practice areas are entries in `src/content/areas.ts`; home cards, header dropdown, `/areas-de-atuacao/$slug` pages and the sitemap all derive from that list, and FAQ items live in `src/content/faq.ts`. Why: adding or renaming an area is one edit.

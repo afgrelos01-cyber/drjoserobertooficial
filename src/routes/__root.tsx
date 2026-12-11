@@ -22,7 +22,7 @@ import { buttonGold, buttonOutline } from "../components/site/styles";
 
 const siteTitle = "José Roberto Rodrigues Jr. | Advocacia Criminal em Mogi das Cruzes";
 const siteDescription =
-  "Advocacia criminal em Mogi das Cruzes. José Roberto Rodrigues Jr., OAB/SP 416.380, com atendimento em todo o Brasil.";
+  "Advocacia em Mogi das Cruzes. José Roberto Rodrigues Jr., OAB/SP 416.380: Direito Penal, Criminal, Civil e crimes financeiros, com atendimento em todo o Brasil.";
 
 function NotFoundComponent() {
   return (
@@ -139,7 +139,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               { "@type": "City", name: "Mogi das Cruzes" },
               { "@type": "Country", name: "Brasil" },
             ],
-            knowsAbout: ["Direito Criminal", "Defesa criminal", "Prisão em flagrante", "Lavagem de dinheiro"],
+            knowsAbout: ["Direito Penal", "Direito Criminal", "Direito Civil", "Crimes financeiros", "Lavagem de dinheiro"],
             sameAs: [site.instagramUrl],
             founder: {
               "@type": "Person",
