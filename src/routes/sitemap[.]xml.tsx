@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { areas } from "@/content/areas";
 import { articles } from "@/content/articles";
+import { site } from "@/content/site";
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
-      GET: async ({ request }) => {
-        const origin = new URL(request.url).origin;
+      GET: async () => {
+        // Always the public address: preview hosts must never appear in the sitemap.
+        const origin = site.url;
         const paths = [
           "/",
           ...areas.map((area) => `/areas-de-atuacao/${area.slug}`),

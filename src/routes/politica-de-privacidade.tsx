@@ -58,8 +58,8 @@ function PrivacyPage() {
           <div>
             <h2>3. Contato pelos canais oficiais</h2>
             <p>
-              O contato é realizado pelo WhatsApp e pelo Instagram, serviços de terceiros com
-              políticas de privacidade próprias. Ao iniciar uma conversa, você compartilha os
+              O contato é realizado pelo WhatsApp, pelo Instagram e por e-mail, serviços de
+              terceiros com políticas de privacidade próprias. Ao iniciar uma conversa, você compartilha os
               dados que decidir informar, utilizados exclusivamente para responder à sua
               solicitação.
             </p>
@@ -95,6 +95,10 @@ function PrivacyPage() {
               Solicitações relacionadas a dados pessoais podem ser encaminhadas pelo{" "}
               <a href={site.whatsappUrl} {...externalLink} className={link}>
                 WhatsApp {site.phoneDisplay}
+              </a>{" "}
+              ou pelo e-mail{" "}
+              <a href={site.emailUrl} className={`${link} break-all`}>
+                {site.email}
               </a>
               .
             </p>

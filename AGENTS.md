@@ -40,3 +40,4 @@ use the editor.
 - Practice areas are entries in `src/content/areas.ts`; home cards, header dropdown, `/areas-de-atuacao/$slug` pages and the sitemap all derive from that list, and FAQ items live in `src/content/faq.ts`. Why: adding or renaming an area is one edit.
 - The OAB number (`site.oab`) is rendered only in `SiteFooter`; no other page, heading or meta description shows it. Why: client requirement.
 - Removed area slugs go in `areaRedirects` in `src/content/areas.ts` (permanent redirect in the area route loader). Why: old links keep working.
+- The sitemap uses `site.url` (public address) and `public/robots.txt` repeats it in its `Sitemap:` line; change both together when the domain changes. Why: preview hosts must not appear in the sitemap.

@@ -93,7 +93,7 @@ export function SiteFooter() {
             individualizada.
           </p>
           <p>
-            © {new Date().getFullYear()} {site.name} — {site.practice}. <span className="whitespace-nowrap">{site.oab}</span>.
+            {site.name} — {site.practice}. <span className="whitespace-nowrap">{site.oab}</span>.
           </p>
         </div>
       </div>
