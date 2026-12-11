@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { navItems, site } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { InstagramIcon, Monogram, WhatsAppIcon } from "./icons";
@@ -23,9 +23,9 @@ export function SiteFooter() {
             </p>
           </div>
           <p className="mt-5 text-sm leading-relaxed text-silver">
-            Advogado — {site.oab}
+            {site.name} — {site.practice}
             <br />
-            {site.practice}
+            {site.oab}
           </p>
         </div>
 
@@ -58,6 +58,12 @@ export function SiteFooter() {
                 {site.instagramHandle}
               </a>
             </li>
+            <li>
+              <a href={site.emailUrl} className={cn(link, "inline-flex items-center gap-3 break-all")}>
+                <Mail className="size-4 shrink-0 text-primary" strokeWidth={1.5} />
+                {site.email}
+              </a>
+            </li>
           </ul>
         </div>
 
@@ -87,7 +93,7 @@ export function SiteFooter() {
             individualizada.
           </p>
           <p>
-            © {new Date().getFullYear()} {site.name} — {site.oab}.
+            © {new Date().getFullYear()} {site.name} — {site.practice}. <span className="whitespace-nowrap">{site.oab}</span>.
           </p>
         </div>
       </div>

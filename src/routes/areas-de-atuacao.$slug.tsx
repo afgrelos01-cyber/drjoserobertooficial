@@ -1,17 +1,21 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
+import { ArrowRight, Check, Mail } from "lucide-react";
 
 import { AreaCard, AreaIcon, AttendanceSteps } from "@/components/site/Areas";
 import { WhatsAppIcon } from "@/components/site/icons";
 import { Reveal } from "@/components/site/Reveal";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { buttonGold, buttonOutline, container, externalLink, eyebrow } from "@/components/site/styles";
-import { areas, getArea } from "@/content/areas";
+import { areaRedirects, areas, getArea } from "@/content/areas";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/areas-de-atuacao/$slug")({
   loader: ({ params }) => {
+    const moved = areaRedirects[params.slug];
+    if (moved) {
+      throw redirect({ to: "/areas-de-atuacao/$slug", params: { slug: moved }, statusCode: 301 });
+    }
     const area = getArea(params.slug);
     if (!area) throw notFound();
     return { area };
@@ -77,6 +81,9 @@ const blockTitle = "text-[1.7rem] uppercase leading-tight tracking-[0.06em] text
 function AreaPage() {
   const { area } = Route.useLoaderData();
   const others = areas.filter((item) => item.slug !== area.slug);
+  // Three cards below the text: the areas that follow this one in the list, wrapping around.
+  const index = areas.findIndex((item) => item.slug === area.slug);
+  const next = [1, 2, 3].map((step) => areas[(index + step) % areas.length]!);
 
   return (
     <>
@@ -103,7 +110,7 @@ function AreaPage() {
               className="hero-rise mt-1 hidden size-14 shrink-0 text-primary sm:block"
             />
             <div className="max-w-3xl">
-              <p className={cn(eyebrow, "hero-rise")}>Área de atuação · {site.oab}</p>
+              <p className={cn(eyebrow, "hero-rise")}>Área de atuação</p>
               <h1
                 className="hero-rise mt-4 text-[2.4rem] uppercase leading-[1.05] tracking-[0.04em] text-foreground sm:text-6xl"
                 style={{ animationDelay: "100ms" }}
@@ -147,7 +154,7 @@ function AreaPage() {
               </div>
             </Reveal>
             <Reveal>
-              <h2 className={blockTitle}>Sobre o {area.title === "Crimes Financeiros" ? "tema" : area.title}</h2>
+              <h2 className={blockTitle}>Sobre o {area.title}</h2>
               <div className="mt-5 space-y-4 text-[0.98rem] leading-relaxed text-silver">
                 {area.about.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
@@ -178,13 +185,20 @@ function AreaPage() {
             <Reveal delay={120} className="border border-gold-line bg-card p-7">
               <p className={eyebrow}>Contato</p>
               <p className="mt-4 font-serif text-2xl leading-snug text-foreground">{site.name}</p>
-              <p className="mt-1 text-sm text-silver">Advogado — {site.oab}</p>
+              <p className="mt-1 text-sm text-silver">{site.practice}</p>
               <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
                 Para informações sobre atendimento jurídico, utilize o canal oficial de comunicação.
               </p>
               <a href={site.whatsappUrl} {...externalLink} className={cn(buttonGold, "mt-6 w-full")}>
                 <WhatsAppIcon className="size-4" />
                 {site.phoneDisplay}
+              </a>
+              <a
+                href={site.emailUrl}
+                className="mt-4 flex items-center gap-3 break-all text-sm text-silver transition-colors hover:text-primary"
+              >
+                <Mail className="size-4 shrink-0 text-primary" strokeWidth={1.5} />
+                {site.email}
               </a>
               <nav aria-label="Outras áreas de atuação" className="mt-8 border-t border-border pt-6">
                 <p className={eyebrow}>Outras áreas</p>
@@ -229,10 +243,10 @@ function AreaPage() {
 
       <section className="py-16 sm:py-20">
         <div className={container}>
-          <SectionHeading title="Demais áreas de atuação" />
+          <SectionHeading title="Outras áreas de atuação" />
           <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {others.map((item, index) => (
-              <Reveal key={item.slug} delay={index * 110} className="h-full">
+            {next.map((item, position) => (
+              <Reveal key={item.slug} delay={position * 110} className="h-full">
                 <AreaCard area={item} />
               </Reveal>
             ))}

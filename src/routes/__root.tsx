@@ -14,15 +14,16 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { getRequestOrigin } from "../lib/origin.functions";
+import { areas } from "../content/areas";
 import { site } from "../content/site";
 import { SiteHeader } from "../components/site/SiteHeader";
 import { SiteFooter } from "../components/site/SiteFooter";
 import { WhatsAppFloat } from "../components/site/WhatsAppFloat";
 import { buttonGold, buttonOutline } from "../components/site/styles";
 
-const siteTitle = "José Roberto Rodrigues Jr. | Advocacia Criminal em Mogi das Cruzes";
+const siteTitle = "José Roberto Rodrigues Jr. | Advocacia em Mogi das Cruzes";
 const siteDescription =
-  "Advocacia em Mogi das Cruzes. José Roberto Rodrigues Jr., OAB/SP 416.380: Direito Penal, Criminal, Civil e crimes financeiros, com atendimento em todo o Brasil.";
+  "Escritório de advocacia multidisciplinar em Mogi das Cruzes, com atuação nas áreas criminal, civil, de família, trabalhista, imobiliária, sucessória, empresarial e do consumidor.";
 
 function NotFoundComponent() {
   return (
@@ -139,7 +140,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               { "@type": "City", name: "Mogi das Cruzes" },
               { "@type": "Country", name: "Brasil" },
             ],
-            knowsAbout: ["Direito Penal", "Direito Criminal", "Direito Civil", "Crimes financeiros", "Lavagem de dinheiro"],
+            knowsAbout: areas.map((area) => area.title),
+            email: site.email,
             sameAs: [site.instagramUrl],
             founder: {
               "@type": "Person",

@@ -1,24 +1,49 @@
 // Educational answers only: general information, never a promise or an individual assessment.
 export const faq = [
   {
-    question: "O que faz um advogado criminalista?",
+    question: "Em quais áreas o escritório atua?",
     answer:
-      "O advogado criminalista atua na defesa de pessoas em investigações e processos criminais. Ele acompanha as etapas do procedimento, orienta sobre direitos e deveres e zela pela observância das garantias previstas na Constituição e na lei. Cada caso possui particularidades que precisam ser analisadas individualmente.",
+      "O escritório tem atuação multidisciplinar nas áreas de Direito Criminal, Direito Civil, Direito de Família, Direito do Trabalho, Direito Imobiliário, Direito das Sucessões, Direito Empresarial e Contratual e Direito do Consumidor.",
   },
   {
-    question: "Quando procurar orientação jurídica na área penal?",
+    question: "O escritório atende pessoas físicas e empresas?",
     answer:
-      "A orientação jurídica pode ser pertinente sempre que houver dúvida sobre um fato de natureza penal — por exemplo, ao receber uma intimação, ao tomar conhecimento de uma investigação ou diante da prisão de uma pessoa próxima. A avaliação de cada situação depende da análise de um advogado.",
+      "Sim. O atendimento é voltado à defesa dos direitos e interesses de pessoas físicas e jurídicas, por meio de assessoria, consultoria e representação.",
+  },
+  {
+    question: "O que faz um advogado criminalista?",
+    answer:
+      "O advogado criminalista atua na defesa de pessoas em investigações e processos criminais. Ele acompanha as etapas do procedimento, orienta sobre direitos e deveres e zela pela observância das garantias previstas na Constituição e na lei.",
   },
   {
     question: "O que envolve o Direito Civil?",
     answer:
-      "O Direito Civil regula as relações entre particulares, sejam pessoas físicas ou jurídicas. Abrange temas como contratos, obrigações, responsabilidade por danos e direitos sobre bens, além dos conflitos que podem surgir nessas relações.",
+      "O Direito Civil regula as relações entre particulares, sejam pessoas físicas ou jurídicas. Abrange temas como obrigações, responsabilidade por danos e direitos sobre bens, além dos conflitos que podem surgir nessas relações.",
   },
   {
-    question: "O que são crimes financeiros?",
+    question: "Quais assuntos são tratados no Direito de Família e no Direito das Sucessões?",
     answer:
-      "São condutas previstas em lei que envolvem o sistema financeiro, o patrimônio e a movimentação de valores, como a lavagem de dinheiro (Lei nº 9.613/1998) e os crimes contra o sistema financeiro nacional (Lei nº 7.492/1986). A caracterização de cada conduta depende do exame das circunstâncias do caso concreto.",
+      "O Direito de Família trata de temas como casamento, união estável, divórcio, guarda, convivência e pensão alimentícia. O Direito das Sucessões disciplina a transmissão de bens após o falecimento, o que inclui inventário, partilha e testamento.",
+  },
+  {
+    question: "Quando procurar orientação em Direito do Trabalho?",
+    answer:
+      "A orientação pode ser pertinente a empregados e a empregadores sempre que houver dúvida sobre direitos e deveres na relação de trabalho — por exemplo, sobre contrato, jornada, remuneração ou rescisão.",
+  },
+  {
+    question: "O que abrange o Direito Imobiliário?",
+    answer:
+      "Abrange as questões jurídicas que envolvem imóveis, como compra e venda, locação, posse, propriedade, condomínio e regularização. A análise da documentação é parte importante da orientação nessa área.",
+  },
+  {
+    question: "O que são o Direito Empresarial e o Direito Contratual?",
+    answer:
+      "O Direito Empresarial reúne as normas sobre a atividade das empresas, como a constituição de sociedades e as relações entre sócios. O Direito Contratual trata da elaboração, da interpretação e do cumprimento dos contratos.",
+  },
+  {
+    question: "O que o Direito do Consumidor regula?",
+    answer:
+      "Regula as relações entre consumidores e fornecedores de produtos e serviços, com base principalmente no Código de Defesa do Consumidor (Lei nº 8.078/1990), em temas como informação, qualidade, cobranças e contratos.",
   },
   {
     question: "Como funciona o primeiro atendimento jurídico?",

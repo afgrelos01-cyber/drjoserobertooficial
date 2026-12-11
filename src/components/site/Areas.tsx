@@ -1,14 +1,29 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Gavel, Landmark, Scale, ScrollText, type LucideIcon } from "lucide-react";
+import {
+  ArrowRight,
+  Briefcase,
+  Building2,
+  Gavel,
+  Handshake,
+  Scale,
+  ScrollText,
+  ShoppingBag,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import { attendanceSteps, type Area } from "@/content/areas";
 import { cn } from "@/lib/utils";
 import { Reveal } from "./Reveal";
 
 const areaIcons: Record<string, LucideIcon> = {
-  "direito-penal": Scale,
   "direito-criminal": Gavel,
-  "direito-civil": ScrollText,
-  "crimes-financeiros": Landmark,
+  "direito-civil": Scale,
+  "direito-de-familia": Users,
+  "direito-do-trabalho": Briefcase,
+  "direito-imobiliario": Building2,
+  "direito-das-sucessoes": ScrollText,
+  "direito-empresarial-e-contratual": Handshake,
+  "direito-do-consumidor": ShoppingBag,
 };
 
 export function AreaIcon({ slug, className }: { slug: string; className?: string }) {

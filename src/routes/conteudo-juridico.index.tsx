@@ -5,9 +5,9 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 import { container } from "@/components/site/styles";
 import { articles } from "@/content/articles";
 
-const title = "Conteúdo Jurídico | José Roberto Rodrigues Jr. — Advocacia Criminal";
+const title = "Conteúdo Jurídico | José Roberto Rodrigues Jr. — Advocacia";
 const description =
-  "Informação jurídica educativa sobre Direito Penal, direitos fundamentais, prisão em flagrante, investigação criminal e lavagem de dinheiro.";
+  "Informação jurídica educativa sobre Direito Criminal, Civil, de Família, do Trabalho, Imobiliário, das Sucessões, Empresarial e Contratual e do Consumidor.";
 
 export const Route = createFileRoute("/conteudo-juridico/")({
   head: () => ({

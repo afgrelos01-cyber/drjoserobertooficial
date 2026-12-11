@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, IdCard, MapPin } from "lucide-react";
+import { ArrowRight, Mail, MapPin } from "lucide-react";
 
 import portrait from "@/assets/jose-roberto-retrato.webp.asset.json";
 import portraitSmall from "@/assets/jose-roberto-retrato-720.webp.asset.json";
@@ -26,7 +26,7 @@ import { cn } from "@/lib/utils";
 
 const title = "Advogado em Mogi das Cruzes | José Roberto Rodrigues Jr.";
 const description =
-  "Advocacia em Mogi das Cruzes. José Roberto Rodrigues Jr. (OAB/SP 416.380): Direito Penal, Direito Criminal, Direito Civil e crimes financeiros.";
+  "Escritório de advocacia multidisciplinar em Mogi das Cruzes: Direito Criminal, Civil, de Família, do Trabalho, Imobiliário, das Sucessões, Empresarial e do Consumidor.";
 
 export const Route = createFileRoute("/")({
   head: ({ matches }) => {
@@ -68,7 +68,7 @@ function Index() {
             src={portrait.url}
             srcSet={`${portraitSmall.url} 720w, ${portrait.url} 1200w`}
             sizes="(min-width: 1024px) 56vw, 100vw"
-            alt="José Roberto Rodrigues Jr., advogado criminal em Mogi das Cruzes, em seu escritório"
+            alt="José Roberto Rodrigues Jr., advogado em Mogi das Cruzes, em seu escritório"
             width={1200}
             height={1200}
             fetchPriority="high"
@@ -91,7 +91,7 @@ function Index() {
           )}
         >
           <div className="max-w-xl">
-            <p className={cn(eyebrow, "hero-rise")}>Advogado · {site.oab}</p>
+            <p className={cn(eyebrow, "hero-rise")}>Escritório de advocacia · Mogi das Cruzes</p>
             <h1
               className="hero-rise mt-5 uppercase text-foreground"
               style={{ animationDelay: "120ms" }}
@@ -102,7 +102,7 @@ function Index() {
                 Rodrigues Jr.
               </span>
               <span className="mt-4 block font-sans text-sm font-semibold tracking-[0.42em] text-primary sm:text-base">
-                Advocacia Criminal
+                {site.practice}
               </span>
             </h1>
             <span
@@ -114,22 +114,22 @@ function Index() {
               className="hero-rise mt-7 font-serif text-2xl italic leading-snug text-foreground sm:text-[1.7rem]"
               style={{ animationDelay: "280ms" }}
             >
-              “Defesa criminal com estratégia, técnica e responsabilidade.”
+              “Estratégia jurídica, ética e compromisso com o Direito.”
             </p>
             <p
-              className="hero-rise mt-6 flex gap-3 text-[0.95rem] leading-relaxed text-silver"
+              className="hero-rise mt-6 text-[0.95rem] leading-relaxed text-silver"
               style={{ animationDelay: "360ms" }}
             >
-              <MapPin className="mt-1 size-4 shrink-0 text-primary" strokeWidth={1.5} />
-              Atuação nas áreas penal, criminal, civil e em crimes financeiros, com atendimento em Mogi
-              das Cruzes e em todo o Brasil.
+              Escritório de advocacia com atuação multidisciplinar, dedicado à defesa dos direitos e
+              interesses de pessoas físicas e jurídicas, oferecendo assessoria, consultoria e
+              representação nas principais áreas do Direito.
             </p>
             <div
               className="hero-rise mt-9 flex flex-col gap-3 sm:flex-row"
               style={{ animationDelay: "440ms" }}
             >
               <Link to="/" hash="atuacao" className={buttonGold}>
-                Conheça a atuação
+                Conheça as áreas
                 <ArrowRight className="size-4" strokeWidth={1.5} />
               </Link>
               <Link to="/" hash="contato" className={buttonOutline}>
@@ -145,7 +145,7 @@ function Index() {
         <div className={container}>
           <SectionHeading
             title="Áreas de Atuação"
-            subtitle="Conhecimento técnico, análise jurídica e atuação responsável em cada área."
+            subtitle="Atuação multidisciplinar para pessoas físicas e jurídicas, em oito áreas do Direito."
           />
           <div className="mt-12 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {areas.map((area, index) => (
@@ -193,23 +193,24 @@ function Index() {
             </h2>
             <div className="mt-7 space-y-5 text-[0.98rem] leading-relaxed text-silver">
               <p>
-                A advocacia criminal exige conhecimento técnico, responsabilidade e uma análise
-                cuidadosa de cada situação.
+                A advocacia exige conhecimento técnico, responsabilidade e uma análise cuidadosa de
+                cada situação.
               </p>
               <p>
-                José Roberto Rodrigues Jr., inscrito na Ordem dos Advogados do Brasil — Seccional
-                de São Paulo, sob o número 416.380, atua na área criminal, com atendimento em Mogi
-                das Cruzes e em todo o território nacional.
+                José Roberto Rodrigues Jr. é advogado e está à frente de um escritório de atuação
+                multidisciplinar, com atendimento a pessoas físicas e jurídicas em Mogi das Cruzes
+                e em todo o território nacional.
               </p>
               <p>
-                Seu trabalho é direcionado à defesa dos direitos e garantias individuais, com
-                atenção às particularidades de cada demanda jurídica.
+                Em sua atuação profissional, o Direito Criminal ocupa lugar de destaque, ao lado
+                da atuação nas áreas civil, de família, trabalhista, imobiliária, sucessória,
+                empresarial e do consumidor.
               </p>
             </div>
-            <p className="mt-9 inline-flex items-center gap-4 border border-gold-line px-6 py-3.5">
-              <IdCard className="size-6 text-primary" strokeWidth={1.2} />
-              <span className="font-serif text-2xl tracking-[0.06em] text-primary">{site.oab}</span>
-            </p>
+            <Link to="/" hash="atuacao" className={cn(buttonOutline, "mt-9")}>
+              Áreas de atuação
+              <ArrowRight className="size-4" strokeWidth={1.5} />
+            </Link>
           </Reveal>
         </div>
       </section>
@@ -220,7 +221,7 @@ function Index() {
           <Reveal>
             <p className={cn(eyebrow, "flex items-center gap-4")}>
               <span aria-hidden="true" className="h-px w-10 bg-gold-line" />
-              Penal · Criminal · Civil · Crimes financeiros
+              Pessoas físicas e jurídicas
             </p>
             <h2 className="mt-5 text-balance text-[2.1rem] uppercase leading-[1.08] tracking-[0.05em] text-foreground sm:text-5xl">
               Uma atuação jurídica <span className="text-primary">abrangente</span>
@@ -228,9 +229,9 @@ function Index() {
             <span aria-hidden="true" className="mt-7 block h-px w-16 bg-primary" />
             <p className="mt-7 font-serif text-[1.35rem] leading-relaxed text-silver sm:text-2xl">
               A atuação jurídica exige conhecimento, responsabilidade e atenção às particularidades
-              de cada demanda. José Roberto Rodrigues Jr. apresenta atendimento nas áreas penal,
-              criminal, civil e em questões relacionadas a crimes financeiros, buscando oferecer
-              orientação jurídica adequada às necessidades de cada situação.
+              de cada demanda. O escritório atende nas áreas criminal, civil, de família, trabalhista,
+              imobiliária, sucessória, empresarial e do consumidor, buscando oferecer orientação
+              jurídica adequada às necessidades de cada situação.
             </p>
             <ul className="mt-9 grid border-t border-border sm:grid-cols-2 sm:gap-x-10">
               {areas.map((area) => (
@@ -390,6 +391,18 @@ function Index() {
                 <span className="mt-1 block truncate text-lg font-semibold">
                   {site.instagramHandle}
                 </span>
+              </span>
+            </a>
+            <a
+              href={site.emailUrl}
+              className="flex items-center gap-5 rounded-sm border border-gold-line px-6 py-5 text-foreground transition-colors duration-300 hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:col-span-2"
+            >
+              <Mail className="size-8 shrink-0 text-primary" strokeWidth={1.3} />
+              <span className="min-w-0">
+                <span className="block text-[0.7rem] font-bold uppercase tracking-[0.2em]">
+                  Enviar e-mail
+                </span>
+                <span className="mt-1 block break-all text-lg font-semibold">{site.email}</span>
               </span>
             </a>
           </Reveal>

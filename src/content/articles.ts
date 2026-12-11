@@ -1,3 +1,5 @@
+import { areas } from "./areas";
+
 // Published articles. Only add texts approved by the lawyer; an empty list hides the cards.
 export type Article = {
   slug: string;
@@ -12,15 +14,8 @@ export type Article = {
 
 export const articles: Article[] = [];
 
-export const articleTopics = [
-  "Direito Penal",
-  "Direitos fundamentais",
-  "Prisão em flagrante",
-  "Investigação criminal",
-  "Lavagem de dinheiro",
-  "Procedimentos criminais",
-  "Atualizações legislativas",
-] as const;
+/** Subjects the content section covers: one per practice area. */
+export const articleTopics = areas.map((area) => area.title);
 
 const dateFormat = new Intl.DateTimeFormat("pt-BR", {
   day: "2-digit",

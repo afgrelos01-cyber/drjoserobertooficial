@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { container, externalLink, eyebrow } from "@/components/site/styles";
 import { site } from "@/content/site";
 
-const title = "Política de Privacidade | José Roberto Rodrigues Jr. — Advocacia Criminal";
+const title = "Política de Privacidade | José Roberto Rodrigues Jr. — Advocacia";
 const description =
   "Como este site trata dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (LGPD).";
 
@@ -36,7 +36,7 @@ function PrivacyPage() {
           <div>
             <h2>1. Responsável pelo site</h2>
             <p>
-              Este site é mantido por {site.name}, advogado inscrito na {site.oab}, com escritório
+              Este site é mantido por {site.name} — {site.practice}, com escritório
               na {site.addressLines.join(", ")}. Esta política descreve como os dados pessoais são
               tratados, em conformidade com a Lei nº 13.709/2018 (Lei Geral de Proteção de Dados —
               LGPD).

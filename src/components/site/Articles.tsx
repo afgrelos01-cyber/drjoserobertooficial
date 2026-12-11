@@ -41,7 +41,7 @@ export function ArticleTopics() {
   return (
     <Reveal className="mx-auto mt-12 max-w-4xl">
       <p className="text-center text-[0.7rem] font-semibold uppercase tracking-[0.32em] text-primary">
-        Temas desta área
+        Temas abordados
       </p>
       <ul className="mt-8 grid border-t border-border sm:grid-cols-2 sm:gap-x-12">
         {articleTopics.map((topic, index) => (
